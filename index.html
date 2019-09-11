@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Speech Recognition</title>
+  <style>
+    body { background: #16213e; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 0; color: white; }
+    .mic { width: 80px; height: 80px; background: #ff006e; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 2em; cursor: pointer; }
+    #result { margin-top: 20px; font-size: 1.5em; }
+  </style>
+</head>
+<body>
+  <div class="mic" onclick="toggle()">Microphone</div>
+  <p id="result">Click and speak...</p>
+  <script>
+    const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+    recognition.lang = 'en-US';
+    recognition.interimResults = true;
+    let listening = false;
+    function toggle() {
+      if(listening) recognition.stop();
+      else recognition.start();
+      listening = !listening;
+    }
+    recognition.onresult = e => {
+      document.getElementById('result').textContent = e.results[0][0].transcript;
+    };
+  </script>
+</body>
+</html>
